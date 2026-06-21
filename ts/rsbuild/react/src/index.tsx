@@ -1,16 +1,16 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
-// oxide:top-imports
+// anesis:top-imports
 
 const rootEl = document.getElementById('root');
 if (rootEl) {
   const root = ReactDOM.createRoot(rootEl);
   root.render(
     <React.StrictMode>
-      {/* oxide:providers-start */}
+      {/* anesis:providers-start */}
       <App />
-      {/* oxide:providers-end */}
+      {/* anesis:providers-end */}
     </React.StrictMode>,
   );
 }

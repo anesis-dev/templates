@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-// oxide:top-imports
+// anesis:top-imports
 
 @Module({
 	imports: [
-		// oxide:module-imports
+		// anesis:module-imports
 	],
 	controllers: [],
 	providers: [],

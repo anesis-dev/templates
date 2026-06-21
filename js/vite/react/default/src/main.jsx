@@ -2,12 +2,12 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
-// oxide:top-imports
+// anesis:top-imports
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    {/* oxide:providers-start */}
+    {/* anesis:providers-start */}
     <App />
-    {/* oxide:providers-end */}
+    {/* anesis:providers-end */}
   </StrictMode>,
 )
