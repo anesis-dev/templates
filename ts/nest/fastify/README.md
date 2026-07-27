@@ -1,98 +1,71 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Nest + Fastify
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A modern NestJS template with Fastify for building scalable backend applications using TypeScript.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Scaffolded with [Anesis](https://anesis-dev.vercel.app). Everything below describes *this* project; the Anesis-specific parts are at the bottom.
 
-## Description
-
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
+## Getting started
 
 ```bash
-$ npm install
+bun install
 ```
 
-## Compile and run the project
+## Commands
+
+| Command              | What it does |
+|----------------------|---|
+| `bun run build`      | Build for production |
+| `bun run format`     | Format the source |
+| `bun run start`      | Start the app |
+| `bun run start:dev`  | Start with hot reload |
+| `bun run start:prod` | Start from the production build |
+| `bun run lint`       | Lint the source |
+| `bun run test`       | Run the test suite |
+| `bun run test:watch` | Run tests in watch mode |
+| `bun run test:cov`   | Run tests with coverage |
+
+## Documentation
+
+- [NestJS](https://docs.nestjs.com)
+- [Fastify](https://fastify.dev/docs/latest/)
+
+## Extending this project with Anesis
+
+Addons are reversible, versioned changesets: each one applies a set of steps and records how to undo them.
 
 ```bash
-# development
-$ npm run start
-
-# watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+anesis status                 # what this project already has
+anesis search                 # browse the registry
+anesis use <addon> install    # apply an addon
+anesis undo <addon>           # revert it
 ```
 
-## Run tests
+Addons that apply to this template:
+
+- **`nest-prisma-v7`** — Prisma 7 ORM with a generated client and migrations
+- **`nest-auth-jwt`** — JWT auth with access/refresh tokens
+- **`nest-validation`** — Global validation pipe and DTO plumbing
+- **`nest-swagger`** — OpenAPI docs served from the app
+- **`nest-health`** — A `/health` endpoint for uptime checks
+- **`nest-docker`** — Dockerfile and .dockerignore for the API
+- **`prettier`** — Prettier with shared config and `format` scripts
+- **`docker-compose`** — docker-compose.yml with postgres, redis, mongo, and more on demand
+
+Inspect one before applying it — `run` steps execute shell commands from the registry:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+anesis addon info <addon>              # the full manifest, step by step
+anesis use <addon> install --dry-run   # print the plan, change nothing
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## Recreating this project
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+anesis new my-app nest-fastify
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
-
-## Resources
-
-Check out a few resources that may come in handy when working with NestJS:
-
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Template source: [`ts/nest/fastify`](https://github.com/anesis-dev/templates/tree/main/ts/nest/fastify)
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Apache-2.0 — see [LICENSE](../../../LICENSE) at the repository root. The license covers this template's contents, not what you build from it.

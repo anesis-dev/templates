@@ -2,11 +2,11 @@
 	"$schema": "https://schema.tauri.app/config/2",
 	"productName": "{{ project_name_snake }}",
 	"version": "0.1.0",
-	"identifier": "com.{{ tauri_user_name }}.dev",
+	"identifier": "com.{{ project_name_kebab }}.app",
 	"build": {
-		"beforeDevCommand": "pnpm dev",
+		"beforeDevCommand": "bun run dev",
 		"devUrl": "http://localhost:1420",
-		"beforeBuildCommand": "pnpm build",
+		"beforeBuildCommand": "bun run build",
 		"frontendDist": "../dist"
 	},
 	"app": {

@@ -1,36 +1,65 @@
-# Rsbuild project
+# React
 
-## Setup
+A modern React template for building web applications with RSBuild using TypeScript.
 
-Install the dependencies:
+Scaffolded with [Anesis](https://anesis-dev.vercel.app). Everything below describes *this* project; the Anesis-specific parts are at the bottom.
+
+## Getting started
 
 ```bash
 bun install
-```
-
-## Get started
-
-Start the dev server, and the app will be available at [http://localhost:3000](http://localhost:3000).
-
-```bash
 bun run dev
 ```
 
-Build the app for production:
+## Commands
+
+| Command           | What it does |
+|-------------------|---|
+| `bun run build`   | Build for production |
+| `bun run dev`     | Start the development server |
+| `bun run lint`    | Lint the source |
+| `bun run preview` | Serve the production build locally |
+
+## Documentation
+
+- [React](https://react.dev)
+- [Rsbuild](https://rsbuild.rs)
+
+## Extending this project with Anesis
+
+Addons are reversible, versioned changesets: each one applies a set of steps and records how to undo them.
 
 ```bash
-bun run build
+anesis status                 # what this project already has
+anesis search                 # browse the registry
+anesis use <addon> install    # apply an addon
+anesis undo <addon>           # revert it
 ```
 
-Preview the production build locally:
+Addons that apply to this template:
+
+- **`tailwind`** — Tailwind CSS v4, wired into this template's build tool
+- **`react-router`** — React Router v7, mounted at the app root
+- **`tanstack-query`** — TanStack Query with its provider at the app root
+- **`zustand`** — Zustand with a worked example store
+- **`prettier`** — Prettier with shared config and `format` scripts
+- **`docker-compose`** — docker-compose.yml with postgres, redis, mongo, and more on demand
+
+Inspect one before applying it — `run` steps execute shell commands from the registry:
 
 ```bash
-bun run preview
+anesis addon info <addon>              # the full manifest, step by step
+anesis use <addon> install --dry-run   # print the plan, change nothing
 ```
 
-## Learn more
+## Recreating this project
 
-To learn more about Rsbuild, check out the following resources:
+```bash
+anesis new my-app react-rsbuild-ts
+```
 
-- [Rsbuild documentation](https://rsbuild.rs) - explore Rsbuild features and APIs.
-- [Rsbuild GitHub repository](https://github.com/web-infra-dev/rsbuild) - your feedback and contributions are welcome!
+Template source: [`ts/rsbuild/react`](https://github.com/anesis-dev/templates/tree/main/ts/rsbuild/react)
+
+## License
+
+Apache-2.0 — see [LICENSE](../../../LICENSE) at the repository root. The license covers this template's contents, not what you build from it.

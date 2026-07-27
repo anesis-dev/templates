@@ -6,6 +6,7 @@ use axum::{
 use tower_http::cors::CorsLayer;
 
 use crate::{handlers, state::AppState};
+// anesis:top-imports
 
 pub fn create_router(frontend_url: &str) -> Router<AppState> {
     let cors = CorsLayer::new()
@@ -28,5 +29,7 @@ pub fn create_router(frontend_url: &str) -> Router<AppState> {
     Router::new()
         .route("/", get(handlers::root))
         .route("/health", get(handlers::health))
+        // anesis:routes
         .layer(cors)
+    // anesis:layers
 }

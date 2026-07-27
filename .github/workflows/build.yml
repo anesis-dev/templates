@@ -1,0 +1,136 @@
+name: Build templates
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+    workflow_dispatch: {}
+
+jobs:
+    discover:
+        name: Discover templates
+        runs-on: ubuntu-latest
+        outputs:
+            templates: ${{ steps.list.outputs.templates }}
+        steps:
+            - uses: actions/checkout@v4
+
+            - name: List every template
+              id: list
+              run: |
+                  set -euo pipefail
+                  # `name` is what `anesis new <project> <name>` takes; `dir` is what a
+                  # build failure has to point at.
+                  templates=$(
+                    find . -name anesis.template.json -not -path './node_modules/*' \
+                      | sort \
+                      | while read -r manifest; do
+                          jq -c \
+                            --arg dir "$(dirname "${manifest#./}")" \
+                            '{name: .name, dir: $dir, rust: (.languages | index("rust") != null)}' \
+                            "$manifest"
+                        done \
+                      | jq -sc .
+                  )
+                  echo "templates=$templates" >> "$GITHUB_OUTPUT"
+                  echo "Found $(echo "$templates" | jq length) template(s)"
+
+    build:
+        name: ${{ matrix.template.name }}
+        needs: discover
+        runs-on: ubuntu-latest
+        # One broken template must not hide the state of the other sixteen.
+        strategy:
+            fail-fast: false
+            matrix:
+                template: ${{ fromJson(needs.discover.outputs.templates) }}
+
+        steps:
+            - name: Checkout templates
+              uses: actions/checkout@v4
+              with:
+                  path: templates
+
+            - name: Checkout anesis-cli
+              uses: actions/checkout@v4
+              with:
+                  repository: anesis-dev/anesis-cli
+                  path: cli
+
+            - name: Install Rust toolchain
+              uses: dtolnay/rust-toolchain@stable
+
+            - name: Cache cargo build
+              uses: Swatinem/rust-cache@v2
+              with:
+                  workspaces: cli
+
+            - name: Setup Bun
+              if: ${{ !matrix.template.rust }}
+              uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: latest
+
+            - name: Build the CLI
+              run: cargo build --release --locked --manifest-path cli/Cargo.toml
+
+            - name: Scaffold from the template
+              env:
+                  ANESIS_NO_TELEMETRY: "1"
+              run: |
+                  set -euo pipefail
+                  ./cli/target/release/anesis template link "templates/${{ matrix.template.dir }}" --force
+                  ./cli/target/release/anesis new generated "${{ matrix.template.name }}" --yes
+
+            - name: Install dependencies
+              if: ${{ !matrix.template.rust }}
+              working-directory: generated
+              run: bun install
+
+            - name: Build
+              if: ${{ !matrix.template.rust }}
+              working-directory: generated
+              run: |
+                  set -euo pipefail
+                  # The Electron templates' `build` script ends in `electron-builder` /
+                  # `electron-forge package`, which downloads platform toolchains and
+                  # produces an installer — far more than is needed to know the template
+                  # is sound. For those, build only the renderer bundle; a broken import
+                  # or a bad config still fails here.
+                  case "${{ matrix.template.dir }}" in
+                    ts/vite/electron/react)
+                      bunx tsc && bunx vite build
+                      ;;
+                    ts/farm/electron/react)
+                      bunx farm build
+                      ;;
+                    *)
+                      if jq -e '.scripts.build' package.json > /dev/null; then
+                        bun run build
+                      else
+                        echo "::notice::no build script; nothing to build"
+                      fi
+                      ;;
+                  esac
+
+            - name: Lint
+              if: ${{ !matrix.template.rust }}
+              working-directory: generated
+              run: |
+                  set -euo pipefail
+                  if jq -e '.scripts.lint' package.json > /dev/null; then
+                    bun run lint
+                  else
+                    echo "::notice::no lint script; nothing to lint"
+                  fi
+
+            - name: Build (Rust)
+              if: ${{ matrix.template.rust }}
+              working-directory: generated
+              run: cargo build
+
+            - name: Lint (Rust)
+              if: ${{ matrix.template.rust }}
+              working-directory: generated
+              run: cargo clippy --all-targets -- -D warnings

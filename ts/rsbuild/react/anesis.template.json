@@ -2,7 +2,7 @@
 	"$schema": "https://anesis-server.onrender.com/schema/anesis.template.schema.json",
 	"name": "react-rsbuild-ts",
 	"version": "0.2.0",
-	"anesisVersion": ">=0.9.0",
+	"anesisVersion": ">=1.0.0",
 	"author": {
 		"name": "Maksym Zhuk",
 		"github": "anesis-dev"
@@ -10,24 +10,17 @@
 	"repository": {
 		"type": "github",
 		"url": "https://github.com/anesis-dev/templates/tree/main/ts/rsbuild/react",
-		"release": "v0.1.0"
+		"release": "v0.2.0"
 	},
-	"specialization": "fullstack",
-	"scope": "desktop",
+	"specialization": "frontend",
+	"scope": "web",
 	"technologies": ["react"],
 	"buildTool": "rsbuild",
 	"languages": ["typescript"],
 	"type": "base",
 	"metadata": {
 		"displayName": "React",
-		"description": "A modern React template for building desktop or fullstack applications with TypeScript using RSBuild.",
-		"tags": [
-			"react",
-			"typescript",
-			"desktop",
-			"fullstack",
-			"rsbuild",
-			"frontend"
-		]
+		"description": "A modern React template for building web applications with RSBuild using TypeScript.",
+		"tags": ["react", "rsbuild", "typescript", "frontend", "web"]
 	}
 }

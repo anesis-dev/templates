@@ -1,11 +1,15 @@
 import { defineConfig } from "@farmfe/core";
+// anesis:top-imports
 
-// @ts-ignore process is a nodejs global
+// @ts-expect-error process is a nodejs global
 const host = process.env.TAURI_DEV_HOST;
 
 // https://www.farmfe.org/docs/config/configuring-farm
 export default defineConfig({
-  plugins: ['@farmfe/plugin-react'],
+  plugins: [
+    '@farmfe/plugin-react',
+    // anesis:build-plugins
+  ],
 
   clearScreen: false,
   server: {

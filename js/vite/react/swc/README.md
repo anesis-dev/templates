@@ -1,16 +1,65 @@
-# React + Vite
+# React (SWC)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React template using SWC for faster transpilation with Vite and JavaScript.
 
-Currently, two official plugins are available:
+Scaffolded with [Anesis](https://anesis-dev.vercel.app). Everything below describes *this* project; the Anesis-specific parts are at the bottom.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Getting started
 
-## React Compiler
+```bash
+bun install
+bun run dev
+```
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## Commands
 
-## Expanding the ESLint configuration
+| Command           | What it does |
+|-------------------|---|
+| `bun run dev`     | Start the development server |
+| `bun run build`   | Build for production |
+| `bun run lint`    | Lint the source |
+| `bun run preview` | Serve the production build locally |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Documentation
+
+- [React](https://react.dev)
+- [Vite](https://vite.dev/guide/)
+
+## Extending this project with Anesis
+
+Addons are reversible, versioned changesets: each one applies a set of steps and records how to undo them.
+
+```bash
+anesis status                 # what this project already has
+anesis search                 # browse the registry
+anesis use <addon> install    # apply an addon
+anesis undo <addon>           # revert it
+```
+
+Addons that apply to this template:
+
+- **`tailwind`** — Tailwind CSS v4, wired into this template's build tool
+- **`react-router`** — React Router v7, mounted at the app root
+- **`tanstack-query`** — TanStack Query with its provider at the app root
+- **`zustand`** — Zustand with a worked example store
+- **`prettier`** — Prettier with shared config and `format` scripts
+- **`docker-compose`** — docker-compose.yml with postgres, redis, mongo, and more on demand
+
+Inspect one before applying it — `run` steps execute shell commands from the registry:
+
+```bash
+anesis addon info <addon>              # the full manifest, step by step
+anesis use <addon> install --dry-run   # print the plan, change nothing
+```
+
+## Recreating this project
+
+```bash
+anesis new my-app react-swc-vite-js
+```
+
+Template source: [`js/vite/react/swc`](https://github.com/anesis-dev/templates/tree/main/js/vite/react/swc)
+
+## License
+
+Apache-2.0 — see [LICENSE](../../../../LICENSE) at the repository root. The license covers this template's contents, not what you build from it.

@@ -1,5 +1,6 @@
 import { defineConfig } from '@farmfe/core';
 import electron from '@farmfe/js-plugin-electron';
+// anesis:top-imports
 
 export default defineConfig({
   plugins: [
@@ -12,5 +13,6 @@ export default defineConfig({
         input: 'electron/preload.ts',
       },
     }),
+    // anesis:build-plugins
   ]
 });

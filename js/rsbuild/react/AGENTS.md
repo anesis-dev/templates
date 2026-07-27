@@ -1,24 +1,47 @@
 # AGENTS.md
 
-You are an expert in JavaScript, Rsbuild, and web application development. You write maintainable, performant, and accessible code.
+You are working in a React project: JavaScript, React, Rsbuild.
+A modern React template for building web applications with RSBuild using JavaScript.
+
+Write code that matches the conventions already in this repository. Prefer the smallest change that works.
 
 ## Commands
 
-- `bun run dev` - Start the dev server
-- `bun run build` - Build the app for production
-- `bun run preview` - Preview the production build locally
+| Command           | What it does |
+|-------------------|---|
+| `bun run build`   | Build for production |
+| `bun run dev`     | Start the development server |
+| `bun run lint`    | Lint the source |
+| `bun run preview` | Serve the production build locally |
 
-## Docs
+## Reference
 
-- Rsbuild: https://rsbuild.rs/llms.txt
-- Rspack: https://rspack.rs/llms.txt
+- React: https://react.dev
+- Rsbuild: https://rsbuild.rs
 
-## Tools
+## Anesis
 
-### ESLint
+This project was scaffolded by Anesis and can be extended with addons rather than by hand-writing boilerplate. `anesis.json` records the template; `anesis.lock` records every applied addon and how to undo it.
 
-- Run `bun run lint` to lint your code
+```bash
+anesis status --json          # machine-readable project state
+anesis search --json          # machine-readable registry search
+anesis addon info <id> --json # an addon's full manifest
+```
 
-### Prettier
+Addons that apply here:
 
-- Run `bun run format` to format your code
+- `tailwind` — Tailwind CSS v4, wired into this template's build tool
+- `react-router` — React Router v7, mounted at the app root
+- `tanstack-query` — TanStack Query with its provider at the app root
+- `zustand` — Zustand with a worked example store
+- `prettier` — Prettier with shared config and `format` scripts
+- `docker-compose` — docker-compose.yml with postgres, redis, mongo, and more on demand
+
+Before applying anything, check the plan and say what it will do:
+
+```bash
+anesis use <addon> install --dry-run
+```
+
+An addon's `run` steps execute arbitrary shell commands from a remote registry. They are refused non-interactively unless `--allow-run` is passed. **Do not pass `--allow-run` without asking the user first.**

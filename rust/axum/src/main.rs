@@ -2,11 +2,13 @@ mod handlers;
 mod routers;
 mod services;
 mod state;
+// anesis:modules
 
 use std::net::SocketAddr;
 use std::{env, str::FromStr};
 
 use state::AppState;
+// anesis:top-imports
 
 #[tokio::main]
 async fn main() {
@@ -20,7 +22,12 @@ async fn main() {
     let frontend_url =
         env::var("FRONTEND_URL").unwrap_or_else(|_| "http://localhost:5173".to_string());
 
-    let state = AppState::new("app".to_string());
+    // anesis:startup
+
+    let state = AppState {
+        app_name: "app".to_string(),
+        // anesis:state-init
+    };
     let app = routers::create_router(&frontend_url).with_state(state);
 
     let address = SocketAddr::from_str(&format!("{host}:{port}")).unwrap();

@@ -1,0 +1,19 @@
+# Lockfiles must not be committed next to a templated manifest.
+#
+# `package.json.tera` and `Cargo.toml.tera` render the project name at scaffold
+# time, so a committed lockfile pins a name and a dependency set that no longer
+# match what the user actually gets — four of these had already drifted.
+package-lock.json
+bun.lockb
+bun.lock
+yarn.lock
+pnpm-lock.yaml
+Cargo.lock
+
+# Build output and dependencies from anyone testing a template in place.
+node_modules/
+dist/
+build/
+target/
+.next/
+out/

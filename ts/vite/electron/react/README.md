@@ -1,30 +1,66 @@
-# React + TypeScript + Vite
+# Electron + React
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern React template for building desktop applications with Vite and Electron using TypeScript.
 
-Currently, two official plugins are available:
+Scaffolded with [Anesis](https://anesis-dev.vercel.app). Everything below describes *this* project; the Anesis-specific parts are at the bottom.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Getting started
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```bash
+bun install
+bun run dev
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Commands
+
+| Command           | What it does |
+|-------------------|---|
+| `bun run dev`     | Start the development server |
+| `bun run build`   | Build for production |
+| `bun run lint`    | Lint the source |
+| `bun run preview` | Serve the production build locally |
+
+## Documentation
+
+- [Electron](https://www.electronjs.org/docs/latest)
+- [React](https://react.dev)
+- [Vite](https://vite.dev/guide/)
+
+## Extending this project with Anesis
+
+Addons are reversible, versioned changesets: each one applies a set of steps and records how to undo them.
+
+```bash
+anesis status                 # what this project already has
+anesis search                 # browse the registry
+anesis use <addon> install    # apply an addon
+anesis undo <addon>           # revert it
+```
+
+Addons that apply to this template:
+
+- **`tailwind`** — Tailwind CSS v4, wired into this template's build tool
+- **`react-router`** — React Router v7, mounted at the app root
+- **`tanstack-query`** — TanStack Query with its provider at the app root
+- **`zustand`** — Zustand with a worked example store
+- **`prettier`** — Prettier with shared config and `format` scripts
+- **`docker-compose`** — docker-compose.yml with postgres, redis, mongo, and more on demand
+
+Inspect one before applying it — `run` steps execute shell commands from the registry:
+
+```bash
+anesis addon info <addon>              # the full manifest, step by step
+anesis use <addon> install --dry-run   # print the plan, change nothing
+```
+
+## Recreating this project
+
+```bash
+anesis new my-app electron-react-vite
+```
+
+Template source: [`ts/vite/electron/react`](https://github.com/anesis-dev/templates/tree/main/ts/vite/electron/react)
+
+## License
+
+Apache-2.0 — see [LICENSE](../../../../LICENSE) at the repository root. The license covers this template's contents, not what you build from it.
